@@ -1,11 +1,12 @@
 import React from 'react'
+import AiChatBot from '../components/Ai/AiChatBot'
 
-const AI_Insights = () => {
+const AiChatBot = () => {
   return (
     <div className='min-h-screen flex items-center justify-center text-[#CCC9DC]'>
-      <h2 className='text-lg font-semibold'>Coming soon...</h2>
+      <AiChatBot />
     </div>
   )
 }
 
-export default AI_Insights
+export default AiChatBot

@@ -9,9 +9,10 @@ const AiChatBot = () => {
     const [error,setError] = useState("");
 
     const handleSend = async() =>{
-        if(message.trim() || loading) 
+        if(!message.trim() || loading) 
             return; 
         const userMessage = message.trim();
+        console.log("Message: ",userMessage);
 
         setMessages(prev=>[...prev,{"role":"user","text":userMessage}]);
 
@@ -33,25 +34,25 @@ const AiChatBot = () => {
         }
     }
   return (
-    <div>
-      <h2>FLUX AI Assistant</h2>
-      <div>
+    <div className='w-full max-w-6xl mx-auto px-4 py-8 text-[#CCC9DC] min-h-screen'>
+      <h2 className='text-2xl font-bold mb-4'>FLUX AI Assistant</h2>
+      <div className='border rounded-lg p-4 min-h-120 mb-4 space-y-3'>
         {messages.map((msg,index)=>(
-            <div key={index} className={msg.role =="user" ? "text-right" : "text-left"}>
-                <span>{msg.text}</span>
+            <div key={index} className={msg.role =="user" ? "text-right " : "text-left"}>
+                <span className='inline-block p-3 rounded-lg bg-gray-100 text-gray-900'>{msg.text}</span>
             </div>
         ))}
         {loading && (
-            <p>AI is thinking...</p>
+            <p className='text-gray-500'>AI is thinking...</p>
         )}
         {error && (
-            <p>{error}</p>
+            <p className='text-red-500'>{error}</p>
         )}
       </div>
 
-      <div>
-        <input type='text' value={message} onChange={e=>setMessage(e.target.value)} placeholder='Ask Something...' />
-        <button onClick={handleSend} disabled={loading || !message.trim()} >Send </button>
+      <div className='flex gap-2'>
+        <input type='text' value={message} onChange={e=>setMessage(e.target.value)} placeholder='Ask Something...' className='border rounded-lg p-3 flex-1' />
+        <button onClick={handleSend} disabled={loading || !message.trim()} className='bg-blue-600 text-white px-5 rounded-lg disabled:opacity-50' >Send </button>
       </div>
     </div>
   )

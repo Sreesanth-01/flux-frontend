@@ -36,7 +36,7 @@ const Navbar = () => {
             <Link to="/home" className='transition-colors hover:text-white'>Home</Link>
             <Link to="/dashboard" className='transition-colors hover:text-white'>Dashboard</Link>
             <Link to="/expenses" className='transition-colors hover:text-white'>Expenses</Link>
-            <Link to="/aiinsights" className='transition-colors hover:text-white'>AI Insights</Link>
+            <Link to="/aichat" className='transition-colors hover:text-white'>AI Chat</Link>
           </div>
         )}
       </div>
@@ -81,7 +81,7 @@ const Navbar = () => {
         <Link to="/home" className='block text-base hover:text-white' onClick={()=>setMobileToggle(false)}>Home</Link>
         <Link to="/dashboard" className='block text-base hover:text-white'  onClick={()=>setMobileToggle(false)}>Dashboard</Link>
         <Link to="/expenses" className='block text-base hover:text-white' onClick={()=>setMobileToggle(false)}>Expenses</Link>
-        <Link to="/aiinsights" className='block text-base hover:text-white' onClick={()=>setMobileToggle(false)}>AI Insights</Link>
+        <Link to="/aichat" className='block text-base hover:text-white' onClick={()=>setMobileToggle(false)}>AI Chat</Link>
     </div>
   } 
 </nav>

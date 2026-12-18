@@ -4,8 +4,8 @@ import Register from "../pages/Register";
 import Dashboard from "../pages/Dashboard";
 import Expenses from "../pages/Expenses";
 import ProtectedRoute from "./ProtectedRoute";
-import AI_Insights from "../pages/AI_Insights";
 import Home from "../pages/Home";
+import AiChatBot from "../components/Ai/AiChatBot";
 
 
 const AppRoutes = () =>{
@@ -18,7 +18,7 @@ const AppRoutes = () =>{
             <Route path="/dashboard" element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>} />
                                             
             <Route path="/expenses" element={<ProtectedRoute> <Expenses /> </ProtectedRoute>} />
-            <Route path="/aiinsights" element={<ProtectedRoute> <AI_Insights /> </ProtectedRoute>} />
+            <Route path="/aichat" element={<ProtectedRoute> <AiChatBot /> </ProtectedRoute>} />
             <Route path="/home" element={<ProtectedRoute> <Home /> </ProtectedRoute>} />
             
         </Routes>
