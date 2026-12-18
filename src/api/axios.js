@@ -1,5 +1,8 @@
 import axios from 'axios'
 
+
+//Creating an axios instance:
+
 const api = axios.create({
     baseURL:import.meta.env.VITE_API_URL,
     headers:{
@@ -7,8 +10,13 @@ const api = axios.create({
     }
 })
 
-console.log(import.meta.env.VITE_API_URL);
-console.log(api.defaults.baseURL);
+
+
+// console.log(import.meta.env.VITE_API_URL);
+// console.log(api.defaults.baseURL);
+
+
+//Use of interceptors(request,response):
 
 api.interceptors.request.use(
     (config) =>{

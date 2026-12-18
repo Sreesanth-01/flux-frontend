@@ -76,7 +76,7 @@ const Dashboard = () => {
       setMonthAverage(num);
 
     } catch (error) {
-      
+      console.error(error);
     }
   }
 
