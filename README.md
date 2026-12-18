@@ -7,6 +7,6 @@ Tech Stack:
   #Tailwind CSS
   #Vite
 
-Status: In progress...
+Status: Completed
 
 Backend Repo: https://github.com/Sreesanth-01/smart_expense_tracker-backend
