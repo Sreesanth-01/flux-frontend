@@ -14,16 +14,29 @@ const AiChatBot = () => {
         const userMessage = message.trim();
         console.log("Message: ",userMessage);
 
-        setMessages(prev=>[...prev,{"role":"user","text":userMessage}]);
+        const updatedMessage = [
+            ...messages,
+            {
+                role:"user",
+                content: userMessage
+            }
+        ];
+
+        setMessages(updatedMessage);
+
+        const history = messages.map((msg)=>({
+            role : msg.role,
+            content: msg.content
+        }));
 
         setMessage("");
         setError("");
         setLoading(true);
 
         try{
-            const result = await sendMessage(userMessage);
+            const result = await sendMessage(userMessage,history);
 
-            setMessages(prev =>[...prev,{"role":"ai","text":result.reply}]);
+            setMessages(prev =>[...prev,{role:"model",content:result.reply}]);
 
         }
         catch(err){
