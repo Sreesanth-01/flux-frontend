@@ -69,7 +69,7 @@ const AiChatBot = () => {
 
       <div className='flex gap-2'>
         <input type='text' value={message} onChange={e=>setMessage(e.target.value)} placeholder='Ask Something...' className='border rounded-lg p-3 flex-1' />
-        <button onClick={handleSend} disabled={loading || !message.trim()} className='bg-blue-600 text-white px-5 rounded-lg disabled:opacity-50' >Send </button>
+        <button onClick={handleSend} disabled={loading || !message.trim()} className='bg-blue-600 text-white px-5 rounded-lg disabled:opacity-50 hover:bg-blue-700 cursor-pointer' >Send </button>
       </div>
     </div>
   )
