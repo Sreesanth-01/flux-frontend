@@ -49,10 +49,14 @@ const AiChatBot = () => {
   return (
     <div className='w-full max-w-6xl mx-auto px-4 py-8 text-[#CCC9DC] min-h-screen'>
       <h2 className='text-2xl font-bold mb-4'>FLUX AI Assistant</h2>
-      <div className='border rounded-lg p-4 min-h-120 mb-4 space-y-3'>
+      <div className='border border-[#283845] rounded-2xl p-4 min-h-[480px] mb-4 space-y-5 bg-[#09141C]'>
         {messages.map((msg,index)=>(
-            <div key={index} className={msg.role =="user" ? "text-right " : "text-left"}>
-                <span className='inline-block p-3 rounded-lg bg-gray-100 text-gray-900'>{msg.text}</span>
+            <div key={index} className={`flex items-end gap-2 ${msg.role ==="user" ? "justify-end" : "justify-start"}`}>
+                <div 
+                    className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-6 break-words ${msg.role==="user" ? 
+                        "bg-[#5B8DEF] text-white rounded-br-sm" :
+                        "bg-[#172a38] text-[#CCC9DC] border border-[#283845] rounded-bl-sm"
+                }`}>{msg.content}</div>
             </div>
         ))}
         {loading && (
